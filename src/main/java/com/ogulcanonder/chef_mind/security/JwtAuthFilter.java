@@ -52,6 +52,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                      IllegalArgumentException e) {
                 handlerExceptionResolver.resolveException(request, response, null, e);
                 logger.warn("Invalid or Expired JWT Token {}", e.getMessage());
+                return;
             }
         }
         if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
